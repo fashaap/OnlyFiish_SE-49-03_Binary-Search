@@ -100,6 +100,66 @@ Ketika ukuran data meningkat dari 100 menjadi 100.000, waktu eksekusi tidak melo
 - Keduanya memiliki kompleksitas waktu yang sama pada average dan worst case, yaitu (n) (atau O(n)), dan best case (1).
 - Perbedaan praktisnya terletak pada memori dan overhead eksekusi: versi iteratif menggunakan ruang tambahan O(1) tanpa call stack, sedangkan versi rekursif menggunakan ruang call stack O(n) dan sedikit overhead pemanggilan fungsi yang tampak pada tren garis Worst Case Rekursif yang lebih tinggi.
 
+**Code Iteratif & Rekursif:**
+
+```javascript
+function binarySearchIteratif(A, x, key, arah = "asc") {
+  let low = 0;
+  let high = A.length - 1;
+  let mid = 0;
+  let position = -1;
+
+  while (low <= high && position === -1) {
+    mid = Math.floor((low + high) / 2);
+
+    if (x === A[mid][key]) {
+      position = mid;
+    } else if (arah === "desc") {
+      if (x > A[mid][key]) {
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
+    } else {
+      if (x < A[mid][key]) {
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
+    }
+  }
+
+  return position;
+}
+
+```
+
+```javascript
+function binarySearchRekursif(A, x, key, low = 0, high = A.length - 1, arah = "asc") {
+  if (low > high) {
+    return -1;
+  }
+
+  let mid = Math.floor((low + high) / 2);
+
+  if (x === A[mid][key]) {
+    return mid;
+  }
+
+  if (arah === "desc") {
+    if (x > A[mid][key]) {
+      return binarySearchRekursif(A, x, key, low, mid - 1, arah);
+    }
+    return binarySearchRekursif(A, x, key, mid + 1, high, arah);
+  }
+
+  if (x < A[mid][key]) {
+    return binarySearchRekursif(A, x, key, low, mid - 1, arah);
+  }
+  return binarySearchRekursif(A, x, key, mid + 1, high, arah);
+}
+```
+
 ## Referensi
 
 1. Amazon Products Dataset 2023 (Kaggle) — [kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products](https://kaggle.com/datasets/asaniczka/amazon-products-dataset-2023-1-4m-products)
