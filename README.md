@@ -100,7 +100,7 @@ Ketika ukuran data meningkat dari 100 menjadi 100.000, waktu eksekusi tidak melo
 - Keduanya memiliki kompleksitas waktu yang sama pada average dan worst case, yaitu (n) (atau O(n)), dan best case (1).
 - Perbedaan praktisnya terletak pada memori dan overhead eksekusi: versi iteratif menggunakan ruang tambahan O(1) tanpa call stack, sedangkan versi rekursif menggunakan ruang call stack O(n) dan sedikit overhead pemanggilan fungsi yang tampak pada tren garis Worst Case Rekursif yang lebih tinggi.
 
-**Code Iteratif & Rekursif:**
+**Code Binary search Iteratif dan Rekursif:**
 
 ```javascript
 function binarySearchIteratif(A, x, key, arah = "asc") {
@@ -157,6 +157,35 @@ function binarySearchRekursif(A, x, key, low = 0, high = A.length - 1, arah = "a
     return binarySearchRekursif(A, x, key, low, mid - 1, arah);
   }
   return binarySearchRekursif(A, x, key, mid + 1, high, arah);
+}
+```
+**Code Selection sort:**
+
+```javascript
+﻿function selectionSort(A, key, arah = "asc") {
+  let n = A.length;
+
+  for (let i = 0; i < n - 1; i++) {
+    let idx = i;
+
+    for (let j = i + 1; j < n; j++) {
+      if (arah === "desc") {
+        if (A[j][key] > A[idx][key]) {
+          idx = j;
+        }
+      } else {
+        if (A[j][key] < A[idx][key]) {
+          idx = j;
+        }
+      }
+    }
+
+    if (idx !== i) {
+      let temp = A[i];
+      A[i] = A[idx];
+      A[idx] = temp;
+    }
+  }
 }
 ```
 
