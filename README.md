@@ -199,6 +199,9 @@ function binarySearchRekursif(A, x, key, low = 0, high = A.length - 1, arah = "a
 }
 ```
 <p align="center">
+ <img src="screenshot/SelectionSort-2.jpeg" alt="Selection sort" width="600">
+</p>
+<p align="center">
  <img src="screenshot/SelectionSort.jpeg" alt="Selection sort" width="600">
 </p>
 
